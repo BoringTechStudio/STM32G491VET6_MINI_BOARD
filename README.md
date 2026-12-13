@@ -17,7 +17,7 @@
 ### 电源
 - 开关电源 ×1（5.5V 最大输入电压，1A 最大输出电流）
 
-### 存储（选配）
+### 外部存储（选配，不标配）
 - W25Q64 片外 QSPI Flash ×1（8M Bytes）
 
 ### 按键 & LED
@@ -55,28 +55,15 @@
 
 | 路径 | 说明 |
 |------|------|
-| `HDK/` | 硬件开发套件（Hardware Development Kit） |
-| `HDK/G4V_MINI-Schematic.pdf` | 核心板原理图 |
-| `HDK/G4V_MINI-PinMap.md` | 板级引脚映射 |
-| `HDK/Altium-Designer-Libraries/G4V_MINI.PcbLib` | Altium Designer PCB 封装库 |
-| `HDK/Altium-Designer-Libraries/G4V_MINI.SchLib` | Altium Designer 原理图符号库 |
-| `HDK/Mechanical/` | 机械尺寸图 |
-| `SDK/Examples/` | 官方例程库（已适配 G4V_MINI，88 个工程） |
-| `SDK/FreeRTOS/` | 独立工程：FreeRTOS 应用（9 个，从 STM32G474E-EVAL 移植） |
-| `SDK/USB_Device/` | 独立工程：USB Device 应用（CDC/HID/DFU/MSC 共 4 个，从 STM32G474E-EVAL 移植） |
-| `SDK/RGB/` | 独立工程：RGB LED 控制 |
-| `SDK/RST_KEY/` | 独立工程：复位按键测试 |
-| `SDK/SPI_LCD_1.47inch/` | 独立工程：1.47 寸 LCD |
-| `SDK/SPI_LCD_2.0inch/` | 独立工程：2.0 寸 LCD |
-| `SDK/SPI_LCD_2.4inch/` | 独立工程：2.4 寸 LCD |
-| `SDK/SPI_FLASH/` | 独立工程：SPI Flash（W25Q） |
-| `SDK/QSPI_FLASH/` | 独立工程：QSPI Flash（W25Q） |
-| `SDK/keilclean.bat` | Keil 清理脚本 |
-| `STM32_CubeMX_Keil_快速上手.md` | CubeMX/Keil 快速上手文档 |
-| `README.md` | 本说明文档（简体中文） |
-| `README_EN.md` | 英文说明文档 |
+| `SDK/` | 软件开发套件（Software Development Kit） |
+| `SDK/Examples/` | 外设驱动例程（24 个外设分类，88 个独立外设驱动例程） |
+| `SDK/Applications/` | 独立应用（FreeRTOS / QSPI_FLASH / RGB / RST_KEY / SPI_FLASH / SPI_LCD / USB_Device） |
+| `SDK/hello_world/` | USART1 串口收发（printf 重定向 + 中断回显 + RGB LED 心跳） |
+| `HDK/` | 硬件开发套件（原理图 / 引脚映射 / Altium 库） |
+| `HDK/G4V_MINI-PinMap.md` | 板级引脚定义 |
+| `README.md` / `README_EN.md` | 本说明文档（中文 / 英文） |
 
-## 四、Examples 例程库（共 88 个）
+## 四、Examples 例程库（24 类 / 共 88 个独立外设驱动例程）
 
 | 分类 | 例程名称 |
 |------|----------|
@@ -171,18 +158,17 @@
 
 > 分类统计：ADC(2)、COMP(2)、CORDIC(2)、Cortex(4)、CRC(4)、DAC(1)、DMA(2)、FLASH(2)、FMAC(5)、GPIO(3)、HAL(1)、I2C(6)、IWDG(2)、LPTIM(4)、OPAMP(1)、PWR(9)、RCC(3)、RNG(2)、RTC(3)、SPI(6)、TIM(12)、UART(10)、USART(1)、WWDG(1)
 
-## 五、独立工程（共 9 个目录）
+## 五、独立工程（共 21 个）
 
-| 工程 | 说明 | README |
+| 工程 | 说明 | 工程数 |
 |------|------|:---:|
-| `SDK/RGB/` | RGB LED（PC0/PC1/PC2）控制 | ✅ |
-| `SDK/RST_KEY/` | 复位按键（PG10）测试 | ✅ |
-| `SDK/SPI_FLASH/` | SPI Flash（W25Q）读写 | ✅ |
-| `SDK/QSPI_FLASH/` | QSPI Flash（W25Q）读写 | ✅ |
-| `SDK/SPI_LCD_1.47inch/` | 1.47 寸 SPI LCD | ✅ |
-| `SDK/SPI_LCD_2.0inch/` | 2.0 寸 SPI LCD | ✅ |
-| `SDK/SPI_LCD_2.4inch/` | 2.4 寸 SPI LCD | ✅ |
-| `SDK/FreeRTOS/` | FreeRTOS 应用（9 个） | ✅ |
-| `SDK/USB_Device/` | USB Device 应用（4 个：CDC/HID/DFU/MSC） | ✅ |
+| `SDK/hello_world/` | USART1 串口收发（printf 重定向 + 中断回显 + RGB LED 心跳） | 1 |
+| `SDK/Applications/FreeRTOS/` | FreeRTOS 应用（9 个） | 9 |
+| `SDK/Applications/QSPI_FLASH/` | QSPI Flash（W25Q）读写 | 1 |
+| `SDK/Applications/RGB/` | RGB LED（PC0/PC1/PC2）控制 | 1 |
+| `SDK/Applications/RST_KEY/` | 复位按键（PG10）测试 | 1 |
+| `SDK/Applications/SPI_FLASH/` | SPI Flash（W25Q）读写 | 1 |
+| `SDK/Applications/SPI_LCD/` | SPI LCD 显示（1.47 / 2.0 / 2.4 寸） | 3 |
+| `SDK/Applications/USB_Device/` | USB Device 应用（4 个：CDC/HID/DFU/MSC） | 4 |
 
-> 工程总数：Examples 例程库 **88** 个 + 独立工程 **7** 个 + FreeRTOS **9** 个 + USB_Device **4** 个 = **108** 个
+> 工程总数：Examples **88** 个 + 独立工程 **21** 个 = **109** 个

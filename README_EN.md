@@ -17,7 +17,7 @@ English | [简体中文](./README.md)
 ### Power
 - Switching power supply ×1 (5.5 V max input, 1 A max output)
 
-### Storage (optional)
+### External Storage (optional, not included)
 - W25Q64 external QSPI Flash ×1 (8 MB)
 
 ### Buttons & LEDs
@@ -55,28 +55,15 @@ English | [简体中文](./README.md)
 
 | Path | Description |
 |------|------|
-| `HDK/` | Hardware Development Kit |
-| `HDK/G4V_MINI-Schematic.pdf` | Board schematic |
+| `SDK/` | Software Development Kit |
+| `SDK/Examples/` | Peripheral driver examples (24 peripheral categories, 88 standalone peripheral driver examples) |
+| `SDK/Applications/` | Standalone applications (FreeRTOS / QSPI_FLASH / RGB / RST_KEY / SPI_FLASH / SPI_LCD / USB_Device) |
+| `SDK/hello_world/` | USART1 serial transmit/receive (printf retarget + interrupt echo + RGB LED heartbeat) |
+| `HDK/` | Hardware Development Kit (schematic / pin map / Altium libraries) |
 | `HDK/G4V_MINI-PinMap.md` | Board-level pin map |
-| `HDK/Altium-Designer-Libraries/G4V_MINI.PcbLib` | Altium Designer PCB footprint library |
-| `HDK/Altium-Designer-Libraries/G4V_MINI.SchLib` | Altium Designer schematic symbol library |
-| `HDK/Mechanical/` | Mechanical dimension drawings |
-| `SDK/Examples/` | Official example library (adapted to G4V_MINI, 88 projects) |
-| `SDK/FreeRTOS/` | Standalone projects: FreeRTOS applications (9, ported from STM32G474E-EVAL) |
-| `SDK/USB_Device/` | Standalone projects: USB Device applications (CDC/HID/DFU/MSC, 4 in total, ported from STM32G474E-EVAL) |
-| `SDK/RGB/` | Standalone project: RGB LED control |
-| `SDK/RST_KEY/` | Standalone project: reset key test |
-| `SDK/SPI_LCD_1.47inch/` | Standalone project: 1.47" LCD |
-| `SDK/SPI_LCD_2.0inch/` | Standalone project: 2.0" LCD |
-| `SDK/SPI_LCD_2.4inch/` | Standalone project: 2.4" LCD |
-| `SDK/SPI_FLASH/` | Standalone project: SPI Flash (W25Q) |
-| `SDK/QSPI_FLASH/` | Standalone project: QSPI Flash (W25Q) |
-| `SDK/keilclean.bat` | Keil cleanup script |
-| `STM32_CubeMX_Keil_快速上手.md` | CubeMX/Keil quick-start guide (Chinese) |
-| `README.md` | This document (Simplified Chinese) |
-| `README_EN.md` | English version of this document |
+| `README.md` / `README_EN.md` | This document (Chinese / English) |
 
-## 4. Examples Library (88 in total)
+## 4. Examples Library (24 categories / 88 standalone peripheral driver examples)
 
 | Category | Example |
 |------|----------|
@@ -171,18 +158,17 @@ English | [简体中文](./README.md)
 
 > Category stats: ADC(2), COMP(2), CORDIC(2), Cortex(4), CRC(4), DAC(1), DMA(2), FLASH(2), FMAC(5), GPIO(3), HAL(1), I2C(6), IWDG(2), LPTIM(4), OPAMP(1), PWR(9), RCC(3), RNG(2), RTC(3), SPI(6), TIM(12), UART(10), USART(1), WWDG(1)
 
-## 5. Standalone Projects (9 directories)
+## 5. Standalone Projects (21 in total)
 
-| Project | Description | README |
+| Project | Description | Count |
 |------|------|:---:|
-| `SDK/RGB/` | RGB LED (PC0/PC1/PC2) control | ✅ |
-| `SDK/RST_KEY/` | Reset key (PG10) test | ✅ |
-| `SDK/SPI_FLASH/` | SPI Flash (W25Q) read/write | ✅ |
-| `SDK/QSPI_FLASH/` | QSPI Flash (W25Q) read/write | ✅ |
-| `SDK/SPI_LCD_1.47inch/` | 1.47" SPI LCD | ✅ |
-| `SDK/SPI_LCD_2.0inch/` | 2.0" SPI LCD | ✅ |
-| `SDK/SPI_LCD_2.4inch/` | 2.4" SPI LCD | ✅ |
-| `SDK/FreeRTOS/` | FreeRTOS applications (9) | ✅ |
-| `SDK/USB_Device/` | USB Device applications (4: CDC/HID/DFU/MSC) | ✅ |
+| `SDK/hello_world/` | USART1 serial transmit/receive (printf retarget + interrupt echo + RGB LED heartbeat) | 1 |
+| `SDK/Applications/FreeRTOS/` | FreeRTOS applications (9) | 9 |
+| `SDK/Applications/QSPI_FLASH/` | QSPI Flash (W25Q) read/write | 1 |
+| `SDK/Applications/RGB/` | RGB LED (PC0/PC1/PC2) control | 1 |
+| `SDK/Applications/RST_KEY/` | Reset key (PG10) test | 1 |
+| `SDK/Applications/SPI_FLASH/` | SPI Flash (W25Q) read/write | 1 |
+| `SDK/Applications/SPI_LCD/` | SPI LCD display (1.47 / 2.0 / 2.4 inch) | 3 |
+| `SDK/Applications/USB_Device/` | USB Device applications (4: CDC/HID/DFU/MSC) | 4 |
 
-> Total projects: Examples **88** + standalone **7** + FreeRTOS **9** + USB_Device **4** = **108**
+> Total projects: Examples **88** + standalone **21** = **109**
